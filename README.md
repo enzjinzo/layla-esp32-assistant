@@ -2,9 +2,6 @@
 
 Assistente vocale standalone costruito su **ESP32-S3** con intelligenza artificiale, sintesi vocale, gestione di timer e promemoria locali, meteo, integrazione con **Google Calendar** e interfaccia espressiva su display OLED.
 
-> **Portfolio del progetto:** [INSERISCI_LINK_GOOGLE_SITES]  
-> **Video demo:** [INSERISCI_LINK_VIDEO_OPZIONALE]
-
 ## Come funziona
 
 ```text
