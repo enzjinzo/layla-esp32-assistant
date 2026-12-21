@@ -3,6 +3,7 @@
 Assistente vocale standalone costruito su **ESP32-S3** con intelligenza artificiale, sintesi vocale, gestione di timer e promemoria locali, meteo, integrazione con **Google Calendar** e interfaccia espressiva su display OLED.
 
 > **Portfolio del progetto:** [INSERISCI_LINK_GOOGLE_SITES]  
+> **Video demo:** [INSERISCI_LINK_VIDEO_OPZIONALE]
 
 ## Come funziona
 
@@ -55,10 +56,10 @@ Collega inoltre `VCC` (`3.3V` o `5V` secondo le specifiche di ciascun modulo) e 
 ## Guida alla creazione
 
 ### 1. Servizi e chiavi API
-- **Google Gemini:** crea una API key (Google AI Studio) per chiamare un modello compatibile con audio in ingresso, risposta JSON e `generateContent` (impostato in `GEMINI_MODEL`).
-- **VoiceRSS:** crea una API key gratuita per la sintesi vocale in italiano (`hl=it-it`, formato `WAV 16 kHz 16 bit mono`).
-- **Google Calendar:** pubblica una Web App su **Google Apps Script** (accesso impostato su *Chiunque*) che gestisca le azioni JSON `create` e `list`, e annotane l'URL finale.
-- **Meteo (Open-Meteo):** non richiede alcuna chiave API (default impostato su Milano; modificabile nella Sezione 8 di `Layla.ino`).
+- **Google Gemini:** crea una API key su [Google AI Studio](https://aistudio.google.com/) per chiamare un modello compatibile con audio in ingresso, risposta JSON e `generateContent` (impostato in `GEMINI_MODEL`).
+- **VoiceRSS:** crea una API key gratuita su [VoiceRSS](https://www.voicerss.org/) per la sintesi vocale in italiano (`hl=it-it`, formato `WAV 16 kHz 16 bit mono`).
+- **Google Calendar:** crea un progetto su [Google Apps Script](https://script.google.com/) collegato al tuo [Google Calendar](https://calendar.google.com/) e pubblicalo come Web App (accesso impostato su *Chiunque*) per gestire le azioni JSON `create` e `list`, annotando l'URL finale solo in locale dentro `Layla.ino`.
+- **Meteo (Open-Meteo):** servizio [Open-Meteo](https://open-meteo.com/), non richiede alcuna chiave API (default impostato su Milano; modificabile nella Sezione 8 di `Layla.ino`).
 
 ### 2. Configurazione Arduino IDE
 1. **Installa il core ESP32:** dal **Gestore Schede** installa il pacchetto **esp32**.
@@ -113,5 +114,17 @@ Inviando un singolo carattere dal Serial Monitor puoi testare le animazioni OLED
 - **TLS in prototipo:** le chiamate HTTPS utilizzano `client.setInsecure()` per semplicità su microcontrollore; in un ambiente di produzione andrebbe sostituita con la verifica esplicita dei certificati CA.
 - **Rete e alimentazione:** richiesta una rete Wi-Fi **2.4 GHz**. Timer e promemoria attivi vivono solo in RAM e si azzerano allo spegnimento.
 
-## Nota trasparente sull'uso dell'IA
+## Link utili
+
+| Servizio | Link ufficiale | A cosa serve |
+| :--- | :--- | :--- |
+| **Google AI Studio** | [aistudio.google.com](https://aistudio.google.com/) | Creare e gestire la `GEMINI_API_KEY` |
+| **VoiceRSS** | [voicerss.org](https://www.voicerss.org/) | Registrarsi e ottenere la `TTS_API_KEY` per la sintesi vocale |
+| **Google Apps Script** | [script.google.com](https://script.google.com/) | Creare la Web App ponte per leggere e aggiungere eventi |
+| **Google Calendar** | [calendar.google.com](https://calendar.google.com/) | Gestire gli eventi del proprio calendario personale |
+| **Open-Meteo** | [open-meteo.com](https://open-meteo.com/) | Documentazione dell'API meteo gratuita (senza chiave) |
+
+> **Nota sulla privacy:** non pubblicare mai su GitHub il link personale della tua Web App di Google Apps Script (`https://script.google.com/macros/s/.../exec`) né link di condivisione privati del tuo calendario.
+
+## Nota sull'uso dell'IA
 La stesura di parte del codice C++ è stata supportata da strumenti di IA generativa. La progettazione del sistema, la scelta e il cablaggio dell'hardware, l'integrazione delle API, l'analisi dei log sul Serial Monitor, il debug, la calibrazione microfonica e le scelte architetturali sono stati eseguiti e verificati direttamente da me.
