@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Se usi o adatti questo progetto, citalo come indicato di seguito."
+title: "Layla — Assistente Vocale su ESP32-S3"
+version: "1.0.0"
+date-released: "2026-12-21"
+authors:
+  - given-names: "enzjinzo"
+license: "MIT"
+repository-code: "https://github.com/enzjinzo/layla-esp32-assistant"
